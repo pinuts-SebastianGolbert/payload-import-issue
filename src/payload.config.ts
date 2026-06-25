@@ -10,6 +10,7 @@ import { Media } from './collections/Media'
 import { Event } from './collections/Event'
 
 import { importExportPlugin } from '@payloadcms/plugin-import-export'
+import { Campaign } from './collections/Campaigns'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -21,7 +22,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Event],
+  collections: [Users, Media, Event, Campaign],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -43,7 +44,7 @@ export default buildConfig({
   },
   plugins: [
     importExportPlugin({
-      collections: [{ slug: 'users' }, { slug: 'event' }],
+      collections: [{ slug: 'users' }, { slug: 'event' }, { slug: 'campaign' }],
       // see below for a list of available options
     }),
   ],

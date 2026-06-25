@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     event: Event;
+    campaign: Campaign;
     exports: Export;
     imports: Import;
     'payload-kv': PayloadKv;
@@ -83,6 +84,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     event: EventSelect<false> | EventSelect<true>;
+    campaign: CampaignSelect<false> | CampaignSelect<true>;
     exports: ExportsSelect<false> | ExportsSelect<true>;
     imports: ImportsSelect<false> | ImportsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -185,6 +187,18 @@ export interface Event {
   name: string;
   description: string;
   date: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campaign".
+ */
+export interface Campaign {
+  id: number;
+  name: string;
+  description: string;
+  events?: (number | Event)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -389,6 +403,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'event';
         value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'campaign';
+        value: number | Campaign;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -480,6 +498,17 @@ export interface EventSelect<T extends boolean = true> {
   name?: T;
   description?: T;
   date?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campaign_select".
+ */
+export interface CampaignSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  events?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -631,7 +660,7 @@ export interface TaskCreateCollectionExport {
     id: string;
     name: string;
     batchSize?: number | null;
-    collectionSlug: 'users' | 'media' | 'event' | 'exports' | 'imports';
+    collectionSlug: 'users' | 'media' | 'event' | 'campaign' | 'exports' | 'imports';
     drafts?: ('yes' | 'no') | null;
     exportCollection: string;
     fields?: string[] | null;
