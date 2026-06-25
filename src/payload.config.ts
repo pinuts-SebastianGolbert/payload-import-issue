@@ -9,6 +9,8 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Event } from './collections/Event'
 
+import { importExportPlugin } from '@payloadcms/plugin-import-export'
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -31,5 +33,18 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  jobs: {
+    autoRun: [
+      {
+        cron: '*/1 * * * *', // Check every 1 minute
+        queue: 'default',
+      },
+    ],
+  },
+  plugins: [
+    importExportPlugin({
+      collections: [{ slug: 'users' }, { slug: 'event' }],
+      // see below for a list of available options
+    }),
+  ],
 })
